@@ -1,0 +1,91 @@
+coursecontroller 
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using proje.Models;
+
+namespace proje.Controllers;
+
+public class CourseController : Controller
+{
+    public IActionResult Index()
+    {
+        
+
+        var kurs = new Course();
+        kurs.Id=1;
+        kurs.title="ASpnet core";
+        kurs.Description="Mvc çok güzel";
+        return View(kurs);
+    }
+    public IActionResult List()
+    {
+        var kurslar =new List<Course>()
+        {
+            new Course(){Id=1,title="c#",Description="OPP"},
+            new Course(){Id=2,title="Java",Description="Temel Kavramlar"},
+            new Course(){Id=3,title="JavaScript#",Description="Metot Oluşturma"},
+            
+                
+            
+        };
+        return View(kurslar);
+    }
+
+   
+}
+-*-----------------------------------------------------------------------------------------------
+course.cs
+
+public class Course
+{
+    public int Id { get; set; }
+    public string? title { get; set; }
+    public string? Description { get; set; }
+}
+
+-------------------------------------------------------------------------------------------------
+index.csheml
+
+@using proje.Models
+@model Course
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        
+        <P>id:@Model.Id</P>
+        <P>title:@Model.title</P>
+        <P>discription:@Model.Description</P>
+
+</body>
+</html>
+-----------------------------------------------------------------------------------------------------
+List.cshtml
+
+
+@model List<Course>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    @foreach(Course kurs in Model){
+    <p>id:@kurs.Id" </p>
+
+    <p>title:@kurs.title" </p>
+         
+    <p>description:@kurs.Description" </p>
+      
+    }
+        
+</body>
+</html><li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Course" asp-action="index">İndex</a>
+                        </li>
